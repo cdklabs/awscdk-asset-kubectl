@@ -6,17 +6,16 @@ queue_rules:
     queue_conditions:
       - "#approved-reviews-by>=1"
       - -label~=(do-not-merge)
-      - status-success=build
-      - status-success=package-js
-      - status-success=package-java
-      - status-success=package-python
-      - status-success=package-dotnet
-      - status-success=package-go
+      - check-success=build
+      - check-success=package-js
+      - check-success=package-java
+      - check-success=package-python
+      - check-success=package-dotnet
+      - check-success=package-go
     merge_method: squash
-    commit_message_template: |-
-      {{ title }} (#{{ number }})
-
-      {{ body }}
+    commit_message_format:
+      title: pr-title
+      body: pr-body
 pull_request_rules:
   - name: backport patches to supported branches
     conditions:
@@ -31,17 +30,16 @@ pull_request_rules:
           - auto-approve
   - name: Automatic merge on approval and successful build
     actions:
-      delete_head_branch: {}
       queue:
         name: default
     conditions:
       - "#approved-reviews-by>=1"
       - -label~=(do-not-merge)
-      - status-success=build
-      - status-success=package-js
-      - status-success=package-java
-      - status-success=package-python
-      - status-success=package-dotnet
-      - status-success=package-go
+      - check-success=build
+      - check-success=package-js
+      - check-success=package-java
+      - check-success=package-python
+      - check-success=package-dotnet
+      - check-success=package-go
 merge_queue:
   max_parallel_checks: 1
